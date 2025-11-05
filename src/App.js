@@ -1,25 +1,43 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect, useState } from "react";
+import { BrowserRouter } from "react-router-dom";
+import ThemeContextProvider from "./contexts/ThemeContext";
+import AuthProvider from "./contexts/AuthContext";
+import LoadingProvider from "./contexts/LoadingContext";
+import ToastProvider from "./contexts/ToastContext";
+import DialogProvider from "./contexts/DialogContext";
+import TasksProvider from "./contexts/TasksContext";
+import AppRouter from "./routes/AppRouter";
+import SplashScreen from "./components/common/SplashScreen";
 
-function App() {
+const App = () => {
+  const [showSplash, setShowSplash] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShowSplash(false), 1800);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeContextProvider>
+      <ToastProvider>
+        <LoadingProvider>
+          <AuthProvider>
+            <DialogProvider>
+              <TasksProvider>
+                {showSplash ? (
+                  <SplashScreen />
+                ) : (
+                  <BrowserRouter>
+                    <AppRouter />
+                  </BrowserRouter>
+                )}
+              </TasksProvider>
+            </DialogProvider>
+          </AuthProvider>
+        </LoadingProvider>
+      </ToastProvider>
+    </ThemeContextProvider>
   );
-}
+};
 
 export default App;
